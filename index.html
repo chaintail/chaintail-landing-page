@@ -8,404 +8,1147 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-    
       gtag('config', 'G-RPC5MPRYVG');
     </script>
-    
-    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
 
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="mask-icon" href="/img/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="theme-color" content="#ffffff">
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Chaintail is currently building Folio. All consulting work is paused indefinitely.">
-    <title>Chaintail</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>Chaintail Labs | Automation Advisory &amp; R&amp;D Lab</title>
+    <meta name="description" content="Chaintail Labs is an Automation Advisory and R&amp;D lab specializing in AI, blockchain, cloud native development, managed services and security.">
+    <meta property="og:title" content="Chaintail Labs | Automation Advisory &amp; R&amp;D Lab">
+    <meta property="og:description" content="AI, blockchain, cloud native development, managed services and security.">
+    <meta property="og:image" content="https://chaintail.xyz/img/android-chrome-512x512.png">
+    <meta property="og:url" content="https://chaintail.xyz/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="mask-icon" href="img/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#EEEEEE">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Inter + JetBrains Mono for Chaintail; Space Mono, Cormorant Garamond and Hanken Grotesk only for the lab wordmarks -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@700&family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@600&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            color-scheme: light;
             --paper: #EEEEEE;
-            --purple: #430D77;
-            --folio-green: #0F6B4F;
-            --ink: #29272b;
-            --muted: #666;
-            --line: #ddd;
+            --paper-hi: #F7F6F9;
+            --card: #FFFFFF;
+            --ink: #1B1024;
+            --ink-soft: #5B5066;
+            --ink-3: #7B7384;
+            --line: #DCD8E1;
+            --night: #160A26;
+            --night-line: #3A2550;
+            --on-night: #ECE6F3;
+            --on-night-2: #B4A6C4;
+            --p1: #410C76;
+            --p2: #5F1282;
+            --p3: #852388;
+            --amber: #F2A33A;
+            --grad: linear-gradient(90deg, #410C76 0%, #5F1282 45%, #852388 100%);
+            --grad-night: linear-gradient(90deg, #A97BDC 0%, #C07BD2 45%, #DB8FD8 100%);
+            --line-soft: rgba(67, 13, 119, .07);
+            --stripe: 56.57px;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --pad: clamp(20px, 5vw, 56px);
+            --wrap: 1180px;
         }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
         body {
             margin: 0;
             background: var(--paper);
             color: var(--ink);
-            font-family: 'Inter', sans-serif;
+            font-family: var(--sans);
+            font-size: 17px;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
         }
-        a { color: inherit; text-underline-offset: 5px; }
-        a:focus-visible { outline: 2px solid var(--purple); outline-offset: 7px; }
-        ::selection { background: var(--purple); color: var(--paper); }
-        [hidden] { display: none !important; }
 
-        .loader {
-            position: fixed;
-            inset: 0;
-            z-index: 10;
+        a { color: inherit; }
+
+        ::selection { background: var(--p3); color: #fff; }
+
+        :focus-visible { outline: 2px solid var(--p3); outline-offset: 3px; border-radius: 4px; }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--wrap);
+            margin: 0 auto;
+            padding: 0 var(--pad);
+        }
+
+        /* ---------- top bar ---------- */
+        .topbar {
+            position: absolute;
+            inset: 0 0 auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px var(--pad);
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            z-index: 5;
+        }
+
+        .topbar nav { display: flex; align-items: center; gap: 14px; }
+        .topbar nav .sep { color: var(--p3); font-weight: 700; }
+        .topbar a { text-decoration: none; }
+        .topbar a:hover, .topbar a:focus-visible { color: var(--p1); }
+
+        .topbar .co { display: flex; align-items: center; gap: 10px; }
+
+        .topbar .co i {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--p3);
+            box-shadow: 0 0 0 0 rgba(133, 35, 136, .5);
+            animation: ping 2.4s ease-out infinite;
+        }
+
+        @keyframes ping {
+            0% { box-shadow: 0 0 0 0 rgba(133, 35, 136, .45); }
+            70%, 100% { box-shadow: 0 0 0 9px rgba(133, 35, 136, 0); }
+        }
+
+        /* ---------- hero: the loading indicator ---------- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
-            background: var(--paper);
-            opacity: 1;
-            transition: opacity 300ms ease;
+            padding: 80px var(--pad) 110px;
+            overflow: hidden;
+        }
+
+        /* graph-paper bench behind the loader */
+        .bench {
+            position: absolute;
+            inset: 0;
             pointer-events: none;
+            background-image:
+                linear-gradient(var(--line-soft) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: center top;
+            -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 20%, transparent 78%);
+                    mask-image: radial-gradient(ellipse 70% 62% at 50% 42%, #000 20%, transparent 78%);
         }
-        .loader.is-leaving { opacity: 0; }
-        .icon-logo {
-            display: block;
-            width: min(369px, 50vw);
+
+        img.icon-logo {
+            position: relative;
+            width: clamp(120px, 22vw, 300px);
             height: auto;
-            margin-bottom: 40px;
+            margin-bottom: 44px;
+            opacity: 0;
+            animation: fadeIn 3.2s .2s ease forwards;
         }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
         .loading-bar {
-            width: 100%;
-            max-width: 420px;
+            position: relative;
+            width: min(420px, 72vw);
             height: 20px;
             background: #ddd;
             border-radius: 10px;
             overflow: hidden;
             margin-bottom: 20px;
-        }
-        .loading-bar-inner {
-            width: 69%;
-            height: 100%;
-            background: linear-gradient(-45deg, #888 25%, transparent 25%, transparent 50%, #888 50%, #888 75%, transparent 75%, transparent);
-            background-size: 56.57px 56.57px;
-            animation: swirl 2s linear infinite;
-        }
-        @keyframes swirl {
-            0% { background-position: 0 0; }
-            100% { background-position: 56.57px 56.57px; }
+            opacity: 0;
+            animation: fadeIn 1.2s 1.4s forwards;
         }
 
-        .hero {
+        .loading-bar-inner {
+            width: 0;
+            height: 100%;
+            border-radius: 10px 0 0 10px;
+            background: linear-gradient(-45deg, #888 25%, transparent 25%, transparent 50%, #888 50%, #888 75%, transparent 75%, transparent);
+            background-size: var(--stripe) var(--stripe);
+            animation: swirl 2s linear infinite, fill 2.6s 1.6s cubic-bezier(.2, .7, .2, 1) forwards;
+        }
+
+        @keyframes swirl {
+            0% { background-position: 0 0; }
+            100% { background-position: var(--stripe) var(--stripe); }
+        }
+
+        @keyframes fill { to { width: 67%; } }
+
+        p.loading-text {
             position: relative;
-            min-height: 100vh;
-            min-height: 100svh;
-            display: grid;
-            place-items: center;
-            padding: 140px 24px;
-        }
-        .brand {
-            position: absolute;
-            top: 28px;
-            left: clamp(24px, 4vw, 64px);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .brand img { display: block; width: 126px; height: 42px; }
-        .brand .brand-mark { width: auto; height: 24px; }
-        .hero-copy { width: 100%; max-width: 1000px; text-align: center; }
-        h1 {
+            color: #430D77;
+            font-weight: 700;
             margin: 0;
-            font-size: clamp(44px, 6.5vw, 88px);
-            font-weight: 400;
-            line-height: 1.08;
-            letter-spacing: -0.065em;
+            min-height: 1.4em;
+            opacity: 0;
+            animation: flashText 1.5s infinite alternate;
+            animation-delay: 2.6s;
         }
-        h1 > span { display: block; }
-        h1 .folio { color: var(--folio-green); }
-        .hero-copy p {
-            margin: 30px 0 0;
-            color: var(--muted);
-            font-size: clamp(14px, 1.4vw, 18px);
-            line-height: 1.6;
+
+        @keyframes flashText { from { opacity: .3; } to { opacity: 1; } }
+
+        .loading-word { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+        .loading-word.out { opacity: 0; transform: translateY(-4px); }
+
+        span.dot { opacity: 0; animation: flashDot 3s infinite; }
+        span.dot:nth-child(3) { animation-delay: 1s; }
+        span.dot:nth-child(4) { animation-delay: 2s; }
+
+        @keyframes flashDot {
+            0%, 96% { opacity: .01; }
+            12.5%, 96.1% { opacity: 1; }
+            96.2%, 99% { opacity: .01; }
+            100% { opacity: 0; }
         }
-        .folio-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: var(--folio-green);
-            font-size: 15px;
-            line-height: 1.6;
-            text-decoration-thickness: 1px;
+
+        .hero-foot {
+            position: absolute;
+            inset: auto 0 0 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 0 var(--pad) 28px;
         }
-        .folio-link:hover { text-decoration-thickness: 2px; }
+
+        img.text-logo { width: clamp(110px, 16vw, 200px); height: auto; display: block; }
+
+        /* scroll indicator: the page is loaded, keep going */
         .scroll-cue {
             position: absolute;
-            bottom: 32px;
             left: 50%;
+            bottom: 24px;
             transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+            text-decoration: none;
+            opacity: 0;
+            animation: fadeIn 1s 2.4s forwards;
+        }
+
+        .scroll-cue:hover, .scroll-cue:focus-visible { color: var(--p1); }
+
+        .scroll-cue i {
+            display: block;
+            width: 1px;
+            height: 34px;
+            background: linear-gradient(var(--p1), transparent);
+            animation: drip 2.2s ease-in-out infinite;
+            transform-origin: top;
+        }
+
+        @keyframes drip {
+            0%   { transform: scaleY(0); opacity: 1; }
+            60%  { transform: scaleY(1); opacity: 1; }
+            100% { transform: scaleY(1); opacity: 0; }
+        }
+
+        .scroll-cue svg {
+            width: 16px;
+            height: 10px;
+            color: var(--p1);
+            animation: bounce 1.8s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        /* ---------- striped section divider ---------- */
+        .tail {
+            height: 10px;
+            background: repeating-linear-gradient(90deg, var(--night) 0 40px, #fff 40px 80px);
+        }
+
+        /* ---------- what we do: dark purple, faint lemur ---------- */
+        .about {
+            background: var(--night);
+            color: var(--on-night);
+            padding: clamp(80px, 11vw, 140px) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::after {
+            content: "";
+            position: absolute;
+            right: -160px;
+            top: -160px;
+            width: 520px;
+            height: 520px;
+            background: url("img/chaintail_logo.svg") center / contain no-repeat;
+            opacity: .05;
+            filter: grayscale(1) brightness(3);
+            pointer-events: none;
+        }
+
+        .about .wrap { position: relative; z-index: 1; }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--p3);
+            margin: 0 0 28px;
             display: flex;
             align-items: center;
             gap: 12px;
-            color: var(--muted);
-            font-size: 12px;
-            white-space: nowrap;
-            text-decoration: none;
         }
-        .scroll-cue span { color: #888; font-size: 18px; }
-        .scroll-cue:hover { color: var(--purple); }
 
-        .history {
-            max-width: 1088px;
-            margin: 0 auto;
-            padding: 88px 48px 104px;
-            border-top: 1px solid var(--line);
-            scroll-margin-top: 24px;
+        .eyebrow::before {
+            content: "";
+            width: 36px; height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(-45deg, currentColor 25%, transparent 25%, transparent 50%, currentColor 50%, currentColor 75%, transparent 75%);
+            background-size: 8px 8px;
         }
-        h2 {
-            margin: 0 0 64px;
-            font-size: clamp(30px, 3.5vw, 44px);
-            font-weight: 400;
-            line-height: 1.15;
-            letter-spacing: -0.045em;
+
+        .about .eyebrow { color: var(--on-night-2); }
+
+        .statement h2 {
+            font-weight: 800;
+            font-size: clamp(36px, 6.4vw, 88px);
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            margin: 0 0 36px;
+            max-width: 14ch;
+            color: #fff;
         }
-        .timeline { position: relative; list-style: none; margin: 0; padding: 0; }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            top: 11px;
-            bottom: 0;
-            left: 151px;
-            width: 1px;
-            background: var(--line);
+
+        .statement h2 em {
+            font-style: normal;
+            background: var(--grad-night);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-        .timeline-entry {
+
+        .lede {
+            font-size: clamp(18px, 2vw, 24px);
+            line-height: 1.5;
+            color: var(--on-night-2);
+            max-width: 40ch;
+            margin: 0;
+        }
+
+        .lede strong { color: #fff; font-weight: 600; }
+
+        .practice {
+            margin-top: clamp(56px, 8vw, 104px);
+            border-top: 1px solid var(--night-line);
+        }
+
+        /* five areas as one index: number + title left, line + list right */
+        .practice article {
             position: relative;
             display: grid;
-            grid-template-columns: 120px 32px minmax(0, 1fr);
-            column-gap: 32px;
-            padding: 0 0 40px;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 12px clamp(32px, 5vw, 72px);
+            padding: clamp(28px, 3.2vw, 40px) 0;
+            border-bottom: 1px solid var(--night-line);
         }
-        .timeline-entry:last-child { padding-bottom: 0; }
-        .timeline-entry::before {
-            content: '';
-            position: absolute;
-            left: 148px;
-            top: 10px;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #888;
-            box-shadow: 0 0 0 5px var(--paper);
-        }
-        .timeline-entry time {
-            padding-top: 5px;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
-            font-variant-numeric: tabular-nums;
-        }
-        .org-logo {
-            width: 32px;
-            height: 32px;
-            margin-left: 24px;
-            object-fit: contain;
-            border-radius: 7px;
-        }
-        .entry-copy { padding-left: 24px; }
-        .entry-copy h3 {
-            margin: 2px 0 8px;
-            font-size: 17px;
-            line-height: 1.5;
-            font-weight: 400;
-            letter-spacing: -0.025em;
-        }
-        .result { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-        .result.first { color: var(--purple); font-weight: 700; }
-        .timeline-entry.reveal {
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 450ms ease, transform 450ms ease;
-        }
-        .timeline-entry.reveal.is-visible { opacity: 1; transform: none; }
 
+        .practice .ph { display: flex; align-items: baseline; gap: 20px; }
+
+        .practice .n {
+            flex: none;
+            width: 2.4em;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--on-night-2);
+            letter-spacing: .06em;
+        }
+
+        .practice h3 {
+            font-size: clamp(22px, 2.2vw, 30px);
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin: 0;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .practice p { margin: 0; color: var(--on-night); line-height: 1.55; font-size: 17px; max-width: 52ch; }
+
+        .practice ul {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+            max-width: 60ch;
+        }
+
+        .practice li {
+            position: relative;
+            padding: 8px 0 8px 20px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: var(--on-night-2);
+            border-top: 1px solid rgba(180, 166, 196, .14);
+        }
+
+        .practice li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 17px;
+            width: 9px;
+            height: 3px;
+            border-radius: 2px;
+            background: #C07BD2;
+        }
+
+        .practice article::after {
+            content: "";
+            position: absolute;
+            left: 0; top: -1px;
+            height: 3px; width: 0;
+            background: var(--grad-night);
+            transition: width .5s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .practice article:hover::after { width: 100%; }
+
+        /* touch screens have no hover: draw the line once the item scrolls in */
+        @media (hover: none) {
+            .practice article.in::after { width: 100%; transition-delay: .6s; }
+        }
+
+        /* ---------- section heads ---------- */
+        .label {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 24px 64px;
+            align-items: end;
+            margin-bottom: clamp(48px, 7vw, 80px);
+        }
+
+        .section-head h2 {
+            font-weight: 800;
+            font-size: clamp(30px, 3.6vw, 48px);
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            margin: 14px 0 0;
+        }
+
+        .section-head p {
+            margin: 0;
+            font-size: 18px;
+            max-width: 480px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- labs ---------- */
+        .labs {
+            padding: clamp(80px, 11vw, 140px) 0 clamp(80px, 10vw, 120px);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .lab {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            text-decoration: none;
+            color: var(--ink);
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            
+        }
+
+        .lab:focus-visible { outline: 3px solid var(--p3); outline-offset: 4px; border-radius: 22px; }
+
+        .lab-stage {
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            padding: 15px 18px 30px 22px;
+            background: var(--paper-hi);
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+
+        .lab-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px 14px;
+        }
+
+        .lab-title {
+            flex: 1 1 150px;
+            min-width: 0;
+            padding-top: 4px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+
+        .lab-title i { font-style: normal; color: var(--ink-3); margin-right: .35em; }
+
+        .lab-stage .wm { margin: auto; padding-top: 14px; }
+
+        .lab-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 24px 26px 26px;
+        }
+
+        .lab-status {
+            flex: none;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: var(--ink-soft);
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px 10px;
+        }
+
+        .lab-area {
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--p3);
+        }
+
+        .lab-body p {
+            margin: 10px 0 22px;
+            font-size: 16px;
+            color: var(--ink-soft);
+            max-width: 440px;
+        }
+
+        .lab-foot {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .lab-foot .arrow {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            transition: background .3s, border-color .3s, color .3s, transform .3s;
+        }
+
+        .lab:hover .lab-foot .arrow,
+        .lab:focus-visible .lab-foot .arrow,
+        .lab:active .lab-foot .arrow {
+            background: var(--p2);
+            border-color: var(--p2);
+            color: #fff;
+            transform: rotate(-45deg);
+        }
+
+        /* each project carries its own running bar along the bottom edge */
+        .lab::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 6px;
+            background-color: var(--bar-bg, transparent);
+            background-image: linear-gradient(-45deg, var(--bar) 25%, transparent 25%, transparent 50%, var(--bar) 50%, var(--bar) 75%, transparent 75%, transparent);
+            background-size: 16.97px 16.97px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .3s, transform .3s;
+            animation: swirl-m 1.1s linear infinite paused;
+        }
+
+        .lab:hover::after, .lab:focus-visible::after, .lab:active::after {
+            opacity: 1;
+            transform: none;
+            animation-play-state: running;
+        }
+
+        @keyframes swirl-m { to { background-position: 16.97px 16.97px; } }
+
+        .lab.claude { --bar: #D97757; }
+        .lab.claude::after {
+            background-image: linear-gradient(-45deg, #D97757 25%, #10A99B 25%, #10A99B 50%, #D97757 50%, #D97757 75%, #10A99B 75%, #10A99B);
+        }
+        .lab.vellum { --bar: #3A4452; }
+        .lab.folio  { --bar: #0F6B4F; }
+        .lab.yeet   { --bar: #FFE03A; --bar-bg: #06071C; }
+
+        /* --- wordmarks, each in its own brand voice --- */
+        .wm { display: flex; align-items: center; }
+
+        .wm-claude { gap: 14px; font-family: 'Space Mono', var(--mono); font-weight: 700; font-size: 38px; letter-spacing: -0.02em; color: #211e1a; }
+        .wm-claude img { width: 48px; height: 48px; }
+        .wm-claude b { color: #d97757; }
+
+        .wm-vellum { gap: 14px; color: #14161B; }
+        .wm-vellum img { width: 52px; height: auto; }
+        .wm-vellum .n { display: flex; flex-direction: column; line-height: 1; }
+        .wm-vellum .n1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 46px; letter-spacing: .03em; }
+        .wm-vellum .n2 { font-family: 'Hanken Grotesk', var(--sans); font-weight: 600; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #6B7686; margin-top: 5px; padding-left: 3px; }
+
+        .wm-folio img { height: 58px; width: auto; max-width: 100%; }
+
+        /* the yeet.win mark is drawn for its own night-blue ground */
+        .lab.yeet .lab-stage {
+            background:
+                radial-gradient(60% 70% at 50% 42%, rgba(36, 48, 255, .5), transparent 70%),
+                #06071C;
+            border-bottom-color: #06071C;
+        }
+        .lab.yeet .lab-title { color: #F4F5FF; }
+        .lab.yeet .lab-title i { color: #8F95C9; }
+
+        .lab.claude .lab-status, .lab.yeet .lab-status {
+            background: rgba(255, 255, 255, .07);
+            border-color: rgba(255, 255, 255, .2);
+            color: rgba(255, 255, 255, .82);
+        }
+
+        /* claude.do: the site's own dark header (warm near-black, warm off-white, coral dot) */
+        .lab.claude .lab-stage { background: #0D0C0B; border-bottom-color: #0D0C0B; }
+        .lab.claude .wm-claude { color: #ECE7DD; }
+        .lab.claude .wm-claude b { color: #E8916F; }
+        .lab.claude .wm-claude img { box-shadow: 0 0 0 1px rgba(236, 231, 221, .16); border-radius: 11px; }
+        .lab.claude .lab-title { color: #ECE7DD; }
+        .lab.claude .lab-title i { color: #8F887C; }
+        .wm-yeet img { height: 64px; width: auto; max-width: 100%; }
+
+        /* ---------- contact ---------- */
+        .contact { padding: clamp(64px, 9vw, 110px) 0; }
+
+        .contact-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 32px;
+            padding: clamp(28px, 4vw, 44px);
+            border-radius: 26px;
+            background: var(--grad);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 20px, transparent 20px 40px);
+            pointer-events: none;
+        }
+
+        .contact-card img.pool {
+            position: relative;
+            display: block;
+            width: 76px;
+            height: 76px;
+            border-radius: 20px;
+            box-shadow: 0 0 0 1px rgba(255,255,255,.18);
+        }
+
+        .contact-card h2 {
+            position: relative;
+            margin: 0;
+            font-weight: 800;
+            font-size: clamp(26px, 3vw, 36px);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .contact-card p {
+            position: relative;
+            margin: 6px 0 0;
+            color: rgba(255,255,255,.78);
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 48px;
+            padding: 0 22px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            background: #fff;
+            color: var(--p1);
+            white-space: nowrap;
+            transition: transform .2s;
+        }
+
+        .btn:hover, .btn:focus-visible, .btn:active { transform: translateY(-2px); }
+        .contact-card .btn:focus-visible { outline-color: #fff; }
+
+        /* ---------- closing: the loader again ---------- */
         footer {
-            max-width: 1088px;
-            margin: 0 auto;
-            padding: 28px 48px 36px;
-            border-top: 1px solid var(--line);
+            background: var(--night);
+            color: rgba(236, 230, 243, .6);
+            padding: clamp(64px, 9vw, 120px) 0 36px;
+            position: relative;
+        }
+
+        .tip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 32px;
+            padding-bottom: clamp(56px, 8vw, 100px);
+        }
+
+        .tip p {
+            margin: 0;
+            font-size: clamp(26px, 3.4vw, 44px);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            font-weight: 600;
+            color: var(--on-night);
+            max-width: 18ch;
+        }
+
+        .tip p span { color: rgba(236, 230, 243, .45); }
+
+        .mini-loader { width: min(320px, 100%); }
+
+        .mini-loader .bar {
+            height: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .08);
+            overflow: hidden;
+        }
+
+        .mini-loader .bar i {
+            display: block;
+            height: 100%;
+            width: 67%;
+            background: linear-gradient(-45deg, var(--p3) 25%, transparent 25%, transparent 50%, var(--p3) 50%, var(--p3) 75%, transparent 75%);
+            background-size: 28.28px 28.28px;
+            animation: swirl-md 2s linear infinite;
+        }
+
+        @keyframes swirl-md { to { background-position: 28.28px 28.28px; } }
+
+        .mini-loader .meta {
             display: flex;
             justify-content: space-between;
-            gap: 24px;
-            color: var(--muted);
+            margin-top: 12px;
+            font-family: var(--mono);
             font-size: 12px;
-            line-height: 1.6;
+            letter-spacing: .06em;
+            text-transform: uppercase;
         }
-        footer p { margin: 0; }
-        footer a { text-decoration: none; }
-        footer a:hover { color: var(--purple); text-decoration: underline; }
 
-        @media (max-width: 600px) {
-            .icon-logo { max-width: 169px; }
-            .brand { top: 18px; }
-            .brand img { width: 108px; height: 36px; }
-            .brand .brand-mark { width: auto; height: 20px; }
-            .hero-copy { max-width: 400px; }
-            .hero-copy p { max-width: 270px; margin: 26px auto 0; }
-            .history { padding: 64px 24px 72px; }
-            h2 { margin-bottom: 44px; }
-            .timeline::before { left: 3px; }
-            .timeline-entry {
-                grid-template-columns: 32px minmax(0, 1fr);
-                column-gap: 14px;
-                row-gap: 12px;
-                padding-left: 26px;
-                padding-bottom: 36px;
-            }
-            .timeline-entry::before { left: 0; top: 7px; }
-            .timeline-entry time { grid-column: 1 / -1; padding-top: 0; font-size: 12px; }
-            .org-logo { margin-left: 0; }
-            .entry-copy { padding-left: 0; }
-            .entry-copy h3 { margin-top: 2px; font-size: 15px; }
-            footer { margin: 0 24px; padding: 24px 0 28px; }
+        .base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(236, 230, 243, .1);
+            padding-top: 28px;
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: .04em;
         }
+
+        .base .mark { display: flex; align-items: center; gap: 14px; }
+        .base .mark img { width: 32px; height: auto; display: block; }
+
+        /* ---------- reveal on scroll ---------- */
+        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 900px) {
+            .section-head { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 980px) {
+            .lab-stage { min-height: 160px; padding: 14px 16px 26px 20px; }
+            .lab-body { padding: 22px 22px 24px; }
+            .wm-claude { font-size: 30px; gap: 12px; }
+            .wm-claude img { width: 40px; height: 40px; }
+            .wm-vellum .n1 { font-size: 38px; }
+            .wm-vellum img { width: 44px; }
+            .wm-folio img { height: 46px; }
+            .wm-yeet img { height: 52px; }
+        }
+
+        @media (max-width: 700px) {
+            .lab-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 760px) {
+            body { font-size: 16px; }
+            .lab-stage { min-height: 150px; }
+            .wm-claude { font-size: 30px; }
+            .wm-claude img { width: 40px; height: 40px; }
+            .wm-vellum .n1 { font-size: 38px; }
+            .wm-vellum img { width: 44px; }
+            .wm-folio img { height: 46px; }
+            .wm-yeet img { height: 52px; }
+            .contact-card { grid-template-columns: 1fr; gap: 20px; }
+            .contact-card img.pool { width: 60px; height: 60px; border-radius: 16px; }
+            .contact-card .btn { justify-self: start; }
+        }
+
+        @media (max-width: 640px) {
+            .topbar nav { gap: 10px; }
+            .topbar { font-size: 11px; }
+            .practice article { grid-template-columns: 1fr; padding: 26px 0; }
+            .practice .ph { gap: 14px; }
+            .practice p { font-size: 16px; }
+            .practice li { font-size: 14px; }
+            .about::after { width: 360px; height: 360px; right: -120px; top: -120px; }
+        }
+
+        @media (max-width: 380px) {
+            .contact-card .btn { font-size: 14px; padding: 0 18px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+            img.icon-logo, .loading-bar, p.loading-text, .scroll-cue, span.dot { opacity: 1; }
+            .loading-bar-inner { width: 67%; }
+            .scroll-cue svg { animation: none !important; }
+            .js .reveal { opacity: 1; transform: none; }
             html { scroll-behavior: auto; }
-            .loading-bar-inner { animation: none; }
-            .timeline-entry.reveal { opacity: 1; transform: none; transition: none; }
         }
     </style>
-    <noscript><style>.loader { display: none; }</style></noscript>
 </head>
+
 <body>
-    <div class="loader" aria-hidden="true">
-        <img class="icon-logo" src="img/chaintail_logo.svg" alt="" width="622" height="502">
-        <div class="loading-bar"><div class="loading-bar-inner"></div></div>
-    </div>
+    <header class="topbar">
+        <div class="co"><i aria-hidden="true"></i><span>Chaintail Labs</span></div>
+        <nav aria-label="Primary">
+            <a href="#practice">Practice</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="#labs">Labs</a>
+        </nav>
+    </header>
+
     <main>
-        <section class="hero" aria-labelledby="hero-heading">
-            <a class="brand" href="/" aria-label="Chaintail home">
-                <img class="brand-mark" src="img/chaintail_logo.svg" alt="" width="622" height="502">
-                <img src="img/chaintail_text_logo.svg" alt="Chaintail" width="1500" height="500">
-            </a>
-            <div class="hero-copy">
-                <h1 id="hero-heading">We're currently <span>building <span class="folio">Folio.</span></span></h1>
-                <p>All consulting work is paused indefinitely.</p>
-                <a class="folio-link" href="https://tryfolio.io">Learn more about Folio <span aria-hidden="true">→</span></a>
+        <!-- The loading indicator, kept. -->
+        <section class="hero" aria-label="Chaintail Labs">
+            <div class="bench" aria-hidden="true"></div>
+            <img src="img/chaintail_logo.svg" alt="Chaintail lemur mark" class="icon-logo" width="622" height="502"
+                onerror="this.onerror=null; this.src='img/chaintail_logo.png';">
+            <div class="loading-bar" role="progressbar" aria-label="Loading" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100">
+                <div class="loading-bar-inner"></div>
             </div>
-            <a class="scroll-cue" href="#the-past-year">The past year <span aria-hidden="true">↓</span></a>
+            <p class="loading-text" aria-live="off"><span class="loading-word" data-status>Automating</span><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></p>
+
+            <div class="hero-foot">
+                <img src="img/chaintail_text_logo.svg" alt="chaintail.xyz" class="text-logo" width="1500" height="500"
+                    onerror="this.onerror=null; this.src='img/chaintail_text_logo.png';">
+            </div>
+
+            <a class="scroll-cue" href="#about" aria-label="Scroll to what we do">
+                <span>Scroll</span>
+                <i aria-hidden="true"></i>
+                <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>
+            </a>
         </section>
-        <section class="history" id="the-past-year" aria-labelledby="history-heading">
-            <h2 id="history-heading">The past year</h2>
-            <ol class="timeline">
-                <li class="timeline-entry">
-                    <time datetime="2026-10">Oct 2026</time>
-                    <img class="org-logo" src="img/logos/superteam.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>Superteam Canada Demo Day</h3>
-                        <p class="result first">1st place</p>
+
+        <div class="tail" aria-hidden="true"></div>
+
+        <!-- What we do -->
+        <section class="about" id="about">
+            <div class="wrap">
+                <div class="statement reveal">
+                    <p class="eyebrow">Advisory &amp; Services</p>
+                    <h2>Automation Advisory and <em>R&amp;D&nbsp;lab.</em></h2>
+                    <p class="lede">We specialize in <strong>AI</strong>, <strong>blockchain</strong>, <strong>cloud native development</strong>, <strong>managed services</strong> and <strong>security</strong>. We advise on what to automate, then we build it and keep it running.</p>
+                </div>
+
+                <div class="practice" id="practice">
+                    <article class="reveal">
+                        <div class="ph"><span class="n">01</span><h3>AI</h3></div>
+                        <div class="pb">
+                            <p>AI transformation for small, mid-size and enterprise teams, with people kept in the loop.</p>
+                            <ul>
+                            <li>Back office and customer interaction automation</li>
+                            <li>Human-in-the-loop design: approval gates, escalation, evidence trails</li>
+                            <li>Data cleaning, data management and reliability</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="reveal">
+                        <div class="ph"><span class="n">02</span><h3>Blockchain</h3></div>
+                        <div class="pb">
+                            <p>Solana (SVM) and Ethereum (EVM) systems, from protocol design to production.</p>
+                            <ul>
+                            <li>Cross-chain messaging and bridging: Wormhole, Chainlink, NEAR Intents</li>
+                            <li>Protocol architecture and tokenomics advisory</li>
+                            <li>Real-time chain ingestion and analytics platforms</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="reveal">
+                        <div class="ph"><span class="n">03</span><h3>Cloud native development</h3></div>
+                        <div class="pb">
+                            <p>Data platforms and infrastructure that scale, well past putting an app in a container.</p>
+                            <ul>
+                            <li>Data: BigQuery warehouses, Airflow and Kubeflow pipelines, Pub/Sub, large analytics workloads</li>
+                            <li>Scale: containers, managed instance groups, horizontal scaling, serverless and lightweight deployments</li>
+                            <li>Networking and security: complex VPC and firewall design</li>
+                            <li>Cost reduction: re-engineering infrastructure to cut cloud spend</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="reveal">
+                        <div class="ph"><span class="n">04</span><h3>Managed services</h3></div>
+                        <div class="pb">
+                            <p>We operate what we ship, so your team keeps moving.</p>
+                            <ul>
+                            <li>Bridge infrastructure and high-reliability validators</li>
+                            <li>High-security coordination systems, run day to day</li>
+                            <li>Managed developer teams, including offshore teams for scoped projects</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="reveal">
+                        <div class="ph"><span class="n">05</span><h3>Security</h3></div>
+                        <div class="pb">
+                            <p>Built into every system we design, build and run.</p>
+                            <ul>
+                            <li>Threat modeling, hardening and review across the stack</li>
+                            <li>Active security monitoring</li>
+                            <li>Incident response and war rooms</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="tail" aria-hidden="true"></div>
+
+        <!-- Labs -->
+        <section class="labs" id="labs">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <div class="label">Current R&amp;D &amp; labs</div>
+                        <h2>We build our own,<br>so our advice is tested.</h2>
                     </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-07">Jul 2026</time>
-                    <img class="org-logo" src="img/logos/txodds.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>TxODDS Consumer &amp; Fan Experiences Hackathon</h3>
-                        <p class="result">3rd place</p>
+                    <p>Every engagement draws on products we design, ship and operate in-house. These are the projects on the bench right now.</p>
+                </div>
+
+                <div class="lab-grid">
+                    <a class="lab claude" href="https://claude.do" target="_blank" rel="noopener">
+                        <div class="lab-stage">
+                            <div class="lab-head">
+                                <span class="lab-title"><i>Lab&nbsp;01</i> Agentic worlds</span>
+                                <span class="lab-status">Frontier R&amp;D</span>
+                            </div>
+                            <span class="wm wm-claude" role="img" aria-label="claude.do">
+                                <img src="img/labs/claude-do-mark.svg" alt="">
+                                <span aria-hidden="true">claude<b>.</b>do</span>
+                            </span>
+                        </div>
+                        <div class="lab-body">
+                            <div class="lab-area">AI autonomy</div>
+                            <p>Tools, harnesses and infrastructure for AI agents that run on their own, with public workshop notes.</p>
+                            <div class="lab-foot"><span>claude.do</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+                        </div>
+                    </a>
+
+                    <a class="lab vellum" href="https://vellum.network" target="_blank" rel="noopener">
+                        <div class="lab-stage">
+                            <div class="lab-head">
+                                <span class="lab-title"><i>Lab&nbsp;02</i> Agent coordination &amp; privacy</span>
+                                <span class="lab-status">Research</span>
+                            </div>
+                            <span class="wm wm-vellum" role="img" aria-label="Vellum Network">
+                                <img src="img/labs/vellum-mark.png" alt="">
+                                <span class="n" aria-hidden="true"><span class="n1">Vellum</span><span class="n2">Network</span></span>
+                            </span>
+                        </div>
+                        <div class="lab-body">
+                            <div class="lab-area">AI &times; Blockchain</div>
+                            <p>The rights layer for private AI, letting agents work together without trusting each other. Data stays sealed inside approved runtimes, while the right to use it is owned, licensed and transferred on-chain.</p>
+                            <div class="lab-foot"><span>vellum.network</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+                        </div>
+                    </a>
+
+                    <a class="lab folio" href="https://tryfolio.io" target="_blank" rel="noopener">
+                        <div class="lab-stage">
+                            <div class="lab-head">
+                                <span class="lab-title"><i>Lab&nbsp;03</i> Tokenized equities</span>
+                                <span class="lab-status">Live beta</span>
+                            </div>
+                            <span class="wm wm-folio">
+                                <img src="img/labs/folio-wordmark.png" alt="Folio">
+                            </span>
+                        </div>
+                        <div class="lab-body">
+                            <div class="lab-area">Fintech</div>
+                            <p>A brokerage for underdeveloped markets. Access to US equities, settled on-chain, with the blockchain abstracted away.</p>
+                            <div class="lab-foot"><span>tryfolio.io</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+                        </div>
+                    </a>
+
+                    <a class="lab yeet" href="https://yeet.win" target="_blank" rel="noopener">
+                        <div class="lab-stage">
+                            <div class="lab-head">
+                                <span class="lab-title"><i>Lab&nbsp;04</i> NEAR Intents</span>
+                                <span class="lab-status">Alpha + R&amp;D</span>
+                            </div>
+                            <span class="wm wm-yeet">
+                                <img src="img/labs/yeet-win.svg" alt="yeet.win" width="4420" height="980">
+                            </span>
+                        </div>
+                        <div class="lab-body">
+                            <div class="lab-area">Consumer crypto &times; AI</div>
+                            <p>Trade from inside ChatGPT. Let Artificial Super Intelligence be your portfolio manager while you stay in control. You sign with your own key, and settlement runs cross-chain on NEAR Intents.</p>
+                            <div class="lab-foot"><span>yeet.win</span><span class="arrow" aria-hidden="true">&rarr;</span></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="tail" aria-hidden="true"></div>
+
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="wrap">
+                <div class="contact-card">
+                    <img class="pool" src="img/xai-chaintail-pool.png" alt="" width="76" height="76">
+                    <div>
+                        <h2>Have something worth automating?</h2>
+                        <p>Tell us what you're working on and where it hurts.</p>
                     </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-07">Jul 2026</time>
-                    <img class="org-logo" src="img/logos/txodds.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>TxODDS Prediction Markets &amp; Settlement Hackathon</h3>
-                        <p class="result">3rd place</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-07">Jul 2026</time>
-                    <img class="org-logo" src="img/logos/txodds.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>TxODDS Prediction Markets &amp; Settlement Hackathon</h3>
-                        <p class="result first">1st place</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-05">May 2026</time>
-                    <img class="org-logo" src="img/logos/superteam.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>Superteam Canada Demo Day</h3>
-                        <p class="result">2nd place</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-05">May 2026</time>
-                    <img class="org-logo" src="img/logos/easya.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>EasyA Consensus Miami 2026 Hackathon</h3>
-                        <p class="result">3rd place</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-05">May 2026</time>
-                    <img class="org-logo" src="img/logos/ethglobal.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>ETHGlobal Open Agents 2026</h3>
-                        <p class="result">Finalist</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-04">Apr 2026</time>
-                    <img class="org-logo" src="img/logos/yellow.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>Yellow Network Accelerator</h3>
-                        <p class="result first">1st place</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-04">Apr 2026</time>
-                    <img class="org-logo" src="img/logos/chainlink.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>ETHGlobal Cannes 2026</h3>
-                        <p class="result">Chainlink Confidential Compute winner</p>
-                    </div>
-                </li>
-                <li class="timeline-entry">
-                    <time datetime="2026-02">Feb 2026</time>
-                    <img class="org-logo" src="img/logos/ethglobal.png" alt="" width="32" height="32" loading="lazy" decoding="async">
-                    <div class="entry-copy">
-                        <h3>ETHGlobal HackMoney 2026</h3>
-                        <p class="result">Finalist</p>
-                    </div>
-                </li>
-            </ol>
+                    <a class="btn" href="mailto:hello@chaintail.xyz">hello@chaintail.xyz <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
         </section>
     </main>
-    <footer>
-        <p>© 2026 Chaintail</p>
-        <a href="/bunker-mode/">Bunker mode</a>
-    </footer>
-    <script>
-        const loader = document.querySelector('.loader');
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                loader.classList.add('is-leaving');
-                setTimeout(() => { loader.hidden = true; }, 300);
-            }, 600);
-        }, { once: true });
 
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        if ('IntersectionObserver' in window && !reducedMotion.matches) {
-            const observer = new IntersectionObserver((entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                }
-            }, { threshold: 0.1 });
-            document.querySelectorAll('.timeline-entry').forEach((entry) => {
-                entry.classList.add('reveal');
-                observer.observe(entry);
-            });
+    <div class="tail" aria-hidden="true"></div>
+
+    <!-- Closing: the loader again -->
+    <footer>
+        <div class="wrap">
+            <div class="tip">
+                <p>An R&amp;D lab is never done loading. <span>That's the point.</span></p>
+                <div class="mini-loader" role="progressbar" aria-label="Loading" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100">
+                    <div class="bar"><i></i></div>
+                    <div class="meta" aria-hidden="true"><span><span class="loading-word" data-status>Automating</span><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></span><span>67%</span></div>
+                </div>
+            </div>
+            <div class="base">
+                <div class="mark">
+                    <img src="img/chaintail_logo_white.svg" alt="" width="34" height="27">
+                    <span>&copy; <span id="yr">2026</span> Chaintail Labs Inc.</span>
+                </div>
+                <span>chaintail.xyz</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        document.documentElement.classList.add('js');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        // Both loaders (hero and closing) cycle through what the lab actually does, in step.
+        var words = ['Automating', 'Researching', 'Building', 'Shipping', 'Securing'];
+        var els = document.querySelectorAll('[data-status]');
+        var i = 0;
+        if (!reduce) {
+            setInterval(function () {
+                els.forEach(function (el) { el.classList.add('out'); });
+                setTimeout(function () {
+                    i = (i + 1) % words.length;
+                    els.forEach(function (el) { el.textContent = words[i]; el.classList.remove('out'); });
+                }, 350);
+            }, 3000);
         }
+
+        // Reveal on scroll.
+        var items = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !reduce) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            items.forEach(function (n, k) {
+                n.style.transitionDelay = (n.parentElement.classList.contains('practice') ? (k % 4) * 90 : 0) + 'ms';
+                io.observe(n);
+            });
+        } else {
+            items.forEach(function (n) { n.classList.add('in'); });
+        }
+    })();
     </script>
 </body>
+
 </html>
